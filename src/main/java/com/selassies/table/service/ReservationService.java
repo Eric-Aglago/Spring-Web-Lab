@@ -16,10 +16,15 @@ public class ReservationService {
 
     private final ReservationRepository reservations;
     private final DiningTableRepository tables;
+    private final HistoryRecorder history;
+    private final BookingLock lock;
 
-    public ReservationService(ReservationRepository reservations, DiningTableRepository tables) {
+    public ReservationService(ReservationRepository reservations, DiningTableRepository tables,
+                              HistoryRecorder history, BookingLock lock) {
         this.reservations = reservations;
         this.tables = tables;
+        this.history = history;
+        this.lock = lock;
     }
 
     public List<ReservationResponse> list(LocalDate date) {
@@ -34,20 +39,36 @@ public class ReservationService {
 
     public ReservationResponse create(ReservationRequest request) {
         requireTable(request.tableId());
-        Reservation saved = reservations.save(toReservation(null, request));
-        return toResponse(saved);
+        return toResponse(lock.runExclusively(() -> saveNew(request)));
     }
 
     public ReservationResponse update(Long id, ReservationRequest request) {
-        find(id);
-        requireTable(request.tableId());
-        Reservation saved = reservations.save(toReservation(id, request));
-        return toResponse(saved);
+        return toResponse(lock.runExclusively(() -> saveChange(id, request)));
     }
 
     public void delete(Long id) {
-        find(id);
+        lock.runExclusively(() -> cancel(id));
+    }
+
+    private Reservation saveNew(ReservationRequest request) {
+        Reservation created = reservations.save(toReservation(null, request));
+        history.recordCreated(created);
+        return created;
+    }
+
+    private Reservation saveChange(Long id, ReservationRequest request) {
+        Reservation before = find(id);
+        requireTable(request.tableId());
+        Reservation after = reservations.save(toReservation(id, request));
+        history.recordChanged(before, after);
+        return after;
+    }
+
+    private Reservation cancel(Long id) {
+        Reservation cancelled = find(id);
         reservations.deleteById(id);
+        history.recordCancelled(cancelled);
+        return cancelled;
     }
 
     private Reservation find(Long id) {

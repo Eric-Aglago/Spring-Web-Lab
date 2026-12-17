@@ -22,7 +22,7 @@ mvn verify               # runs the tests and checks coverage (report: target/si
 
 The API description is at `http://localhost:8080/swagger-ui.html`.
 
-## The endpoints today
+## The endpoints
 
 | Method | Path | What it does |
 | --- | --- | --- |
@@ -36,6 +36,7 @@ The API description is at `http://localhost:8080/swagger-ui.html`.
 | POST | `/api/reservations` | Make a reservation |
 | PUT | `/api/reservations/{id}` | Change a reservation |
 | DELETE | `/api/reservations/{id}` | Cancel a reservation |
+| GET | `/api/reservations/{id}/history` | See what happened to a reservation, even a cancelled one |
 
 The booking app depends on these endpoints, and the existing tests describe how they
 behave today. Both must still hold when you are done.
