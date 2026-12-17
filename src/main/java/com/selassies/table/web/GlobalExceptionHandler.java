@@ -14,7 +14,9 @@ import java.util.Map;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    public record ApiError(Instant timestamp, int status, String error, String message, Map<String, String> fields) {}
+    public record ApiError(Instant timestamp, int status, String error, String message,
+                           Map<String, String> fields) {
+    }
 
     @ExceptionHandler(NotFoundException.class)
     public ResponseEntity<ApiError> notFound(NotFoundException ex) {
@@ -24,12 +26,15 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiError> invalid(MethodArgumentNotValidException ex) {
         Map<String, String> fields = new LinkedHashMap<>();
-        ex.getBindingResult().getFieldErrors().forEach(f -> fields.put(f.getField(), f.getDefaultMessage()));
+        ex.getBindingResult().getFieldErrors()
+                .forEach(error -> fields.put(error.getField(), error.getDefaultMessage()));
         return build(HttpStatus.BAD_REQUEST, "Invalid request", fields);
     }
 
-    private ResponseEntity<ApiError> build(HttpStatus status, String message, Map<String, String> fields) {
+    private ResponseEntity<ApiError> build(HttpStatus status, String message,
+                                           Map<String, String> fields) {
         return ResponseEntity.status(status)
-                .body(new ApiError(Instant.now(), status.value(), status.getReasonPhrase(), message, fields));
+                .body(new ApiError(Instant.now(), status.value(), status.getReasonPhrase(),
+                        message, fields));
     }
 }

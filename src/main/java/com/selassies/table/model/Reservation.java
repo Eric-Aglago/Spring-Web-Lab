@@ -23,11 +23,31 @@ public class Reservation {
         this.phone = phone;
     }
 
-    public Long getId() { return id; }
-    public Long getTableId() { return tableId; }
-    public LocalDate getDate() { return date; }
-    public LocalTime getTime() { return time; }
-    public int getPartySize() { return partySize; }
-    public String getGuestName() { return guestName; }
-    public String getPhone() { return phone; }
+    public Long getId() {
+        return id;
+    }
+
+    public Long getTableId() {
+        return tableId;
+    }
+
+    public LocalDate getDate() {
+        return date;
+    }
+
+    public LocalTime getTime() {
+        return time;
+    }
+
+    public int getPartySize() {
+        return partySize;
+    }
+
+    public String getGuestName() {
+        return guestName;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
 }

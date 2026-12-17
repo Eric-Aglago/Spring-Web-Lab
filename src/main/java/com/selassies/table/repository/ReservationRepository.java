@@ -19,8 +19,10 @@ public class ReservationRepository {
     private final AtomicLong sequence = new AtomicLong();
 
     public ReservationRepository() {
-        save(new Reservation(null, 2L, LocalDate.of(2026, 12, 12), LocalTime.of(19, 0), 4, "Ama Owusu", "0244000111"));
-        save(new Reservation(null, 1L, LocalDate.of(2026, 12, 12), LocalTime.of(20, 0), 2, "Kofi Mensah", "0201234567"));
+        save(new Reservation(null, 2L, LocalDate.of(2026, 12, 12), LocalTime.of(19, 0),
+                4, "Ama Owusu", "0244000111"));
+        save(new Reservation(null, 1L, LocalDate.of(2026, 12, 12), LocalTime.of(20, 0),
+                2, "Kofi Mensah", "0201234567"));
     }
 
     public List<Reservation> findAll() {
@@ -28,18 +30,25 @@ public class ReservationRepository {
     }
 
     public List<Reservation> findByDate(LocalDate date) {
-        return findAll().stream().filter(r -> r.getDate().equals(date)).toList();
+        return findAll().stream()
+                .filter(reservation -> reservation.getDate().equals(date))
+                .toList();
     }
 
-    public Optional<Reservation> findById(Long id) { return Optional.ofNullable(store.get(id)); }
+    public Optional<Reservation> findById(Long id) {
+        return Optional.ofNullable(store.get(id));
+    }
 
-    public Reservation save(Reservation r) {
-        Long id = r.getId() != null ? r.getId() : sequence.incrementAndGet();
-        Reservation saved = new Reservation(id, r.getTableId(), r.getDate(), r.getTime(),
-                r.getPartySize(), r.getGuestName(), r.getPhone());
+    public Reservation save(Reservation reservation) {
+        Long id = reservation.getId() != null ? reservation.getId() : sequence.incrementAndGet();
+        Reservation saved = new Reservation(id, reservation.getTableId(),
+                reservation.getDate(), reservation.getTime(), reservation.getPartySize(),
+                reservation.getGuestName(), reservation.getPhone());
         store.put(id, saved);
         return saved;
     }
 
-    public void deleteById(Long id) { store.remove(id); }
+    public void deleteById(Long id) {
+        store.remove(id);
+    }
 }

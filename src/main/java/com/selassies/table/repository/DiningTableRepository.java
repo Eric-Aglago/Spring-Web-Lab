@@ -27,16 +27,23 @@ public class DiningTableRepository {
         return store.values().stream().sorted(Comparator.comparing(DiningTable::getId)).toList();
     }
 
-    public Optional<DiningTable> findById(Long id) { return Optional.ofNullable(store.get(id)); }
+    public Optional<DiningTable> findById(Long id) {
+        return Optional.ofNullable(store.get(id));
+    }
 
-    public boolean existsById(Long id) { return store.containsKey(id); }
+    public boolean existsById(Long id) {
+        return store.containsKey(id);
+    }
 
     public DiningTable save(DiningTable table) {
         Long id = table.getId() != null ? table.getId() : sequence.incrementAndGet();
-        DiningTable saved = new DiningTable(id, table.getLabel(), table.getSeats(), table.getArea());
+        DiningTable saved = new DiningTable(
+                id, table.getLabel(), table.getSeats(), table.getArea());
         store.put(id, saved);
         return saved;
     }
 
-    public void deleteById(Long id) { store.remove(id); }
+    public void deleteById(Long id) {
+        store.remove(id);
+    }
 }

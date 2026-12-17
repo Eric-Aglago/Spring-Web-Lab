@@ -14,19 +14,25 @@ public class TableService {
 
     private final DiningTableRepository tables;
 
-    public TableService(DiningTableRepository tables) { this.tables = tables; }
+    public TableService(DiningTableRepository tables) {
+        this.tables = tables;
+    }
 
-    public List<TableResponse> list() { return tables.findAll().stream().map(TableService::toResponse).toList(); }
+    public List<TableResponse> list() {
+        return tables.findAll().stream().map(TableService::toResponse).toList();
+    }
 
-    public TableResponse get(Long id) { return toResponse(find(id)); }
+    public TableResponse get(Long id) {
+        return toResponse(find(id));
+    }
 
     public TableResponse create(TableRequest request) {
-        return toResponse(tables.save(new DiningTable(null, request.label(), request.seats(), request.area())));
+        return toResponse(tables.save(toTable(null, request)));
     }
 
     public TableResponse update(Long id, TableRequest request) {
         find(id);
-        return toResponse(tables.save(new DiningTable(id, request.label(), request.seats(), request.area())));
+        return toResponse(tables.save(toTable(id, request)));
     }
 
     public void delete(Long id) {
@@ -35,10 +41,16 @@ public class TableService {
     }
 
     private DiningTable find(Long id) {
-        return tables.findById(id).orElseThrow(() -> new NotFoundException("Table " + id + " not found"));
+        return tables.findById(id)
+                .orElseThrow(() -> new NotFoundException("Table " + id + " not found"));
     }
 
-    static TableResponse toResponse(DiningTable t) {
-        return new TableResponse(t.getId(), t.getLabel(), t.getSeats(), t.getArea());
+    private DiningTable toTable(Long id, TableRequest request) {
+        return new DiningTable(id, request.label(), request.seats(), request.area());
+    }
+
+    static TableResponse toResponse(DiningTable table) {
+        return new TableResponse(
+                table.getId(), table.getLabel(), table.getSeats(), table.getArea());
     }
 }

@@ -13,8 +13,19 @@ public class DiningTable {
         this.area = area;
     }
 
-    public Long getId() { return id; }
-    public String getLabel() { return label; }
-    public int getSeats() { return seats; }
-    public String getArea() { return area; }
+    public Long getId() {
+        return id;
+    }
+
+    public String getLabel() {
+        return label;
+    }
+
+    public int getSeats() {
+        return seats;
+    }
+
+    public String getArea() {
+        return area;
+    }
 }

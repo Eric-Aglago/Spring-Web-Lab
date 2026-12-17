@@ -23,24 +23,25 @@ public class ReservationService {
     }
 
     public List<ReservationResponse> list(LocalDate date) {
-        List<Reservation> found = date == null ? reservations.findAll() : reservations.findByDate(date);
+        List<Reservation> found =
+                date == null ? reservations.findAll() : reservations.findByDate(date);
         return found.stream().map(ReservationService::toResponse).toList();
     }
 
-    public ReservationResponse get(Long id) { return toResponse(find(id)); }
+    public ReservationResponse get(Long id) {
+        return toResponse(find(id));
+    }
 
     public ReservationResponse create(ReservationRequest request) {
         requireTable(request.tableId());
-        Reservation saved = reservations.save(new Reservation(null, request.tableId(), request.date(),
-                request.time(), request.partySize(), request.guestName(), request.phone()));
+        Reservation saved = reservations.save(toReservation(null, request));
         return toResponse(saved);
     }
 
     public ReservationResponse update(Long id, ReservationRequest request) {
         find(id);
         requireTable(request.tableId());
-        Reservation saved = reservations.save(new Reservation(id, request.tableId(), request.date(),
-                request.time(), request.partySize(), request.guestName(), request.phone()));
+        Reservation saved = reservations.save(toReservation(id, request));
         return toResponse(saved);
     }
 
@@ -50,7 +51,8 @@ public class ReservationService {
     }
 
     private Reservation find(Long id) {
-        return reservations.findById(id).orElseThrow(() -> new NotFoundException("Reservation " + id + " not found"));
+        return reservations.findById(id)
+                .orElseThrow(() -> new NotFoundException("Reservation " + id + " not found"));
     }
 
     private void requireTable(Long tableId) {
@@ -59,8 +61,14 @@ public class ReservationService {
         }
     }
 
-    static ReservationResponse toResponse(Reservation r) {
-        return new ReservationResponse(r.getId(), r.getTableId(), r.getDate(), r.getTime(),
-                r.getPartySize(), r.getGuestName(), r.getPhone());
+    private Reservation toReservation(Long id, ReservationRequest request) {
+        return new Reservation(id, request.tableId(), request.date(), request.time(),
+                request.partySize(), request.guestName(), request.phone());
+    }
+
+    static ReservationResponse toResponse(Reservation reservation) {
+        return new ReservationResponse(reservation.getId(), reservation.getTableId(),
+                reservation.getDate(), reservation.getTime(), reservation.getPartySize(),
+                reservation.getGuestName(), reservation.getPhone());
     }
 }
