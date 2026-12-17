@@ -1,7 +1,5 @@
 # Design: Reserve a Table
 
-**Status: draft, for review before any code is written.**
-
 A diner picks a table, date, time and party size. The API books it, says clearly
 when the table is taken, and never books twice when the same request arrives twice.
 Existing endpoints keep behaving exactly as they do today.
@@ -34,7 +32,7 @@ depends on. The app gets the protection by moving to the new endpoint.
   other's bookings.
 - **Idempotency record** (internal): key, request details, original response.
 - **History event**: what happened (`CREATED`, `CHANGED`, `CANCELLED`), when, and the
-  details before and after. Never edited or deleted.
+  booking before and after. Never edited or deleted.
 
 ## 3. Endpoints
 
@@ -139,8 +137,17 @@ from slots that are open, so fewer bookings are refused with `409`.
 It does not replace the `409`: someone else can take a slot after the diner sees it. It
 does not make retries safe either; the idempotency key does that.
 
-## 9. Known limits
+## 9. Guest data
 
+- The history response leaves out the guest's name and phone number. Table, date, time
+  and party size are enough to settle most disputes, and the full details stay in the store.
+- Logs contain booking and table ids only, never names, phone numbers or keys.
+
+## 10. Known limits
+
+- **The API has no login.** Anyone who can reach it can read the bookings, including phone
+  numbers from the existing endpoints. Adding a login there would break the booking app, so
+  it needs its own piece of work. Until then the API should not be open to the internet.
 - Data is in memory, so bookings, keys and history are lost on restart.
 - The lock works for one running copy of the app. Several copies would need a shared
   database with unique constraints and transactions.
