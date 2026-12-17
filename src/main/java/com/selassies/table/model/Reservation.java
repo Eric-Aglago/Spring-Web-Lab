@@ -1,6 +1,7 @@
 package com.selassies.table.model;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 public class Reservation {
@@ -49,5 +50,9 @@ public class Reservation {
 
     public String getPhone() {
         return phone;
+    }
+
+    public LocalDateTime startsAt() {
+        return LocalDateTime.of(date, time);
     }
 }

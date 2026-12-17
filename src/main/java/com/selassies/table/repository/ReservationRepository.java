@@ -35,6 +35,12 @@ public class ReservationRepository {
                 .toList();
     }
 
+    public List<Reservation> findByTableId(Long tableId) {
+        return findAll().stream()
+                .filter(reservation -> reservation.getTableId().equals(tableId))
+                .toList();
+    }
+
     public Optional<Reservation> findById(Long id) {
         return Optional.ofNullable(store.get(id));
     }
