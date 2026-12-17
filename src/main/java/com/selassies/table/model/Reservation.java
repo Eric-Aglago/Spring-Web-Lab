@@ -3,6 +3,7 @@ package com.selassies.table.model;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.List;
 
 public class Reservation {
     private final Long id;
@@ -54,5 +55,14 @@ public class Reservation {
 
     public LocalDateTime startsAt() {
         return LocalDateTime.of(date, time);
+    }
+
+    /** Compares everything the diner chose or typed, but not the id. */
+    public boolean hasSameDetailsAs(Reservation other) {
+        return details().equals(other.details());
+    }
+
+    private List<Object> details() {
+        return List.of(tableId, date, time, partySize, guestName, phone);
     }
 }

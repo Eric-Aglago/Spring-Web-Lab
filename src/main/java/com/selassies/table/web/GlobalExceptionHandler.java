@@ -1,9 +1,11 @@
 package com.selassies.table.web;
 
 import com.selassies.table.controller.TableReservationController;
+import com.selassies.table.exception.IdempotencyKeyReusedException;
 import com.selassies.table.exception.InvalidBookingException;
 import com.selassies.table.exception.NotFoundException;
 import com.selassies.table.exception.TableTakenException;
+import com.selassies.table.service.IdempotencyKey;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -57,6 +59,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(TableTakenException.class)
     public ResponseEntity<ApiError> tableTaken(TableTakenException ex) {
         return build(HttpStatus.CONFLICT, ex.getMessage(), Map.of());
+    }
+
+    @ExceptionHandler(IdempotencyKeyReusedException.class)
+    public ResponseEntity<ApiError> keyReused(IdempotencyKeyReusedException ex) {
+        return build(HttpStatus.CONFLICT, ex.getMessage(),
+                Map.of(IdempotencyKey.HEADER, "use a new key for a new booking"));
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)

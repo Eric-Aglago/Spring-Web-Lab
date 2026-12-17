@@ -10,16 +10,18 @@ import org.springframework.stereotype.Service;
 public class TableReservationService {
 
     private final BookingLock lock;
-    private final TableBooker booker;
+    private final RetryGuard retryGuard;
 
-    public TableReservationService(BookingLock lock, TableBooker booker) {
+    public TableReservationService(BookingLock lock, RetryGuard retryGuard) {
         this.lock = lock;
-        this.booker = booker;
+        this.retryGuard = retryGuard;
     }
 
-    public ReservationResponse reserve(Long tableId, ReserveTableRequest request) {
+    public ReservationResponse reserve(Long tableId, ReserveTableRequest request,
+                                       String keyValue) {
+        IdempotencyKey key = new IdempotencyKey(keyValue);
         Reservation requested = toReservation(tableId, request);
-        Reservation booked = lock.runExclusively(() -> booker.book(requested));
+        Reservation booked = lock.runExclusively(() -> retryGuard.bookOnce(key, requested));
         return ReservationService.toResponse(booked);
     }
 

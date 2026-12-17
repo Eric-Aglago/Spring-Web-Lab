@@ -17,6 +17,8 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
+import java.util.UUID;
+
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import(FixedClockConfig.class)
@@ -146,7 +148,8 @@ class ReserveTableApiTest {
     }
 
     private ResultActions reserve(String uri, String body) throws Exception {
-        return mockMvc.perform(
-                post(uri).contentType(MediaType.APPLICATION_JSON).content(body));
+        return mockMvc.perform(post(uri)
+                .header("Idempotency-Key", UUID.randomUUID())
+                .contentType(MediaType.APPLICATION_JSON).content(body));
     }
 }

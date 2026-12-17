@@ -31,7 +31,7 @@ The API description is at `http://localhost:8080/swagger-ui.html`.
 | POST | `/api/tables` | Add a table |
 | PUT | `/api/tables/{id}` | Change a table |
 | DELETE | `/api/tables/{id}` | Remove a table |
-| POST | `/api/tables/{tableId}/reservations` | Reserve a table; refuses one that is taken |
+| POST | `/api/tables/{tableId}/reservations` | Reserve a table; needs an `Idempotency-Key` header, so a retry never books twice |
 | GET | `/api/reservations` | List reservations (optional `?date=YYYY-MM-DD`) |
 | GET | `/api/reservations/{id}` | Fetch one reservation |
 | POST | `/api/reservations` | Make a reservation |
