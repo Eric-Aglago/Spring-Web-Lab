@@ -61,6 +61,20 @@ The owner can change these in `src/main/resources/application.properties`:
 The booking app depends on these endpoints, and the existing tests describe how they
 behave today. Both must still hold when you are done.
 
-## What to hand in
+## Try a safe retry
 
-See the lab brief. You will talk through your work in a live review.
+Run this twice. Both answers are the same, and only one reservation is created. Use a date
+that has not passed.
+
+```bash
+curl -i -X POST http://localhost:8080/api/tables/3/reservations \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: my-first-booking" \
+  -d '{"date":"2027-12-24","time":"19:30","partySize":3,"guestName":"Yaa Boateng","phone":"0209988776"}'
+```
+
+## Read more
+
+- [DESIGN.md](DESIGN.md): the problems found, the endpoints and what happens on a retry
+- [RATIONALE.md](RATIONALE.md): why it was built this way
+- [TESTING.md](TESTING.md): what is tested and what is not
