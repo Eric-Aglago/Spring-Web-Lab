@@ -86,4 +86,11 @@ class ReservationHistoryApiTest {
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.message").value("Reservation 99 not found"));
     }
+
+    @Test
+    void refusesAReservationIdThatIsNotANumber() throws Exception {
+        mockMvc.perform(get("/api/reservations/abc/history"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fields.reservationId").value("has the wrong format"));
+    }
 }

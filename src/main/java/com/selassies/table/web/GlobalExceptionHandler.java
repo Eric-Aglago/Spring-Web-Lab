@@ -1,5 +1,6 @@
 package com.selassies.table.web;
 
+import com.selassies.table.controller.ReservationHistoryController;
 import com.selassies.table.controller.TableReservationController;
 import com.selassies.table.exception.IdempotencyKeyReusedException;
 import com.selassies.table.exception.InvalidBookingException;
@@ -26,7 +27,7 @@ public class GlobalExceptionHandler {
     // The older endpoints answer unreadable input with Spring's default body. The booking app
     // may rely on that, so only these controllers use ApiError for it.
     private static final Set<Class<?>> REPORTS_UNREADABLE_INPUT =
-            Set.of(TableReservationController.class);
+            Set.of(TableReservationController.class, ReservationHistoryController.class);
 
     private final UnreadableInputReader unreadableInput;
 

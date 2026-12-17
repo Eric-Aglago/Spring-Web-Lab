@@ -1,6 +1,9 @@
 package com.selassies.table.controller;
 
 import com.selassies.table.dto.HistoryEventResponse;
+import com.selassies.table.openapi.InvalidRequestResponse;
+import com.selassies.table.openapi.NotFoundResponse;
+import com.selassies.table.openapi.SuccessResponse;
 import com.selassies.table.service.HistoryService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -20,6 +23,9 @@ public class ReservationHistoryController {
     }
 
     @GetMapping
+    @SuccessResponse
+    @InvalidRequestResponse
+    @NotFoundResponse
     public List<HistoryEventResponse> history(@PathVariable Long reservationId) {
         return service.historyOf(reservationId);
     }

@@ -20,7 +20,13 @@ mvn test                 # runs the tests
 mvn verify               # runs the tests and checks coverage (report: target/site/jacoco/index.html)
 ```
 
-The API description is at `http://localhost:8080/swagger-ui.html`.
+The API description is at `http://localhost:8080/swagger-ui.html`, with a copy in
+[docs/openapi.json](docs/openapi.json). A test fails if the copy is out of date. To refresh it,
+start the API and run:
+
+```bash
+curl -o docs/openapi.json http://localhost:8080/v3/api-docs
+```
 
 ## The endpoints
 

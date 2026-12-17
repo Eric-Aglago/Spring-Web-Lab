@@ -2,6 +2,11 @@ package com.selassies.table.controller;
 
 import com.selassies.table.dto.ReservationRequest;
 import com.selassies.table.dto.ReservationResponse;
+import com.selassies.table.openapi.CreatedResponse;
+import com.selassies.table.openapi.DeletedResponse;
+import com.selassies.table.openapi.InvalidRequestResponse;
+import com.selassies.table.openapi.NotFoundResponse;
+import com.selassies.table.openapi.SuccessResponse;
 import com.selassies.table.service.ReservationService;
 import jakarta.validation.Valid;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -32,6 +37,7 @@ public class ReservationController {
     }
 
     @GetMapping
+    @SuccessResponse
     public List<ReservationResponse> list(
             @RequestParam(required = false)
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
@@ -39,11 +45,16 @@ public class ReservationController {
     }
 
     @GetMapping("/{id}")
+    @SuccessResponse
+    @NotFoundResponse
     public ReservationResponse get(@PathVariable Long id) {
         return service.get(id);
     }
 
     @PostMapping
+    @CreatedResponse
+    @InvalidRequestResponse
+    @NotFoundResponse
     public ResponseEntity<ReservationResponse> create(
             @Valid @RequestBody ReservationRequest request) {
         ReservationResponse created = service.create(request);
@@ -53,12 +64,17 @@ public class ReservationController {
     }
 
     @PutMapping("/{id}")
+    @SuccessResponse
+    @InvalidRequestResponse
+    @NotFoundResponse
     public ReservationResponse update(
             @PathVariable Long id, @Valid @RequestBody ReservationRequest request) {
         return service.update(id, request);
     }
 
     @DeleteMapping("/{id}")
+    @DeletedResponse
+    @NotFoundResponse
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.delete(id);
         return ResponseEntity.noContent().build();
