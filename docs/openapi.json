@@ -583,6 +583,62 @@
           }
         }
       }
+    },
+    "/api/availability": {
+      "get": {
+        "tags": [
+          "availability-controller"
+        ],
+        "summary": "Find free slots for a party",
+        "description": "Lists tables big enough for the party, with their free start times.",
+        "operationId": "findFreeSlots",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "partySize",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AvailableTableResponse"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input; fields names each problem",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -792,6 +848,32 @@
           },
           "after": {
             "$ref": "#/components/schemas/BookingDetails"
+          }
+        }
+      },
+      "AvailableTableResponse": {
+        "type": "object",
+        "properties": {
+          "tableId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "label": {
+            "type": "string"
+          },
+          "seats": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "area": {
+            "type": "string"
+          },
+          "freeTimes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "time-local"
+            }
           }
         }
       }

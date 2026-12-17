@@ -10,6 +10,7 @@ import com.selassies.table.service.IdempotencyKey;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -48,8 +49,15 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiError> invalid(MethodArgumentNotValidException ex) {
         Map<String, String> fields = new LinkedHashMap<>();
         ex.getBindingResult().getFieldErrors()
-                .forEach(error -> fields.put(error.getField(), error.getDefaultMessage()));
+                .forEach(error -> fields.put(error.getField(), problemWith(error)));
         return build(HttpStatus.BAD_REQUEST, "Invalid request", fields);
+    }
+
+    // Spring's own message for a value it cannot convert exposes Java class names.
+    private String problemWith(FieldError error) {
+        return error.isBindingFailure()
+                ? UnreadableInputReader.WRONG_FORMAT
+                : error.getDefaultMessage();
     }
 
     @ExceptionHandler(InvalidBookingException.class)

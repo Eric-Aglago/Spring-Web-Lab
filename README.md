@@ -28,6 +28,18 @@ start the API and run:
 curl -o docs/openapi.json http://localhost:8080/v3/api-docs
 ```
 
+## Booking settings
+
+The owner can change these in `src/main/resources/application.properties`:
+
+| Setting | Now | Meaning |
+| --- | --- | --- |
+| `booking.first-start` | 12:00 | Earliest start time |
+| `booking.last-start` | 20:00 | Latest start time |
+| `booking.start-interval` | 30m | Gap between start times |
+| `booking.length` | 2h | How long a booking holds the table |
+| `restaurant.time-zone` | Africa/Accra | Used to decide whether a time has passed |
+
 ## The endpoints
 
 | Method | Path | What it does |
@@ -38,6 +50,7 @@ curl -o docs/openapi.json http://localhost:8080/v3/api-docs
 | PUT | `/api/tables/{id}` | Change a table |
 | DELETE | `/api/tables/{id}` | Remove a table |
 | POST | `/api/tables/{tableId}/reservations` | Reserve a table; needs an `Idempotency-Key` header, so a retry never books twice |
+| GET | `/api/availability?date=YYYY-MM-DD&partySize=N` | Find free slots for a party |
 | GET | `/api/reservations` | List reservations (optional `?date=YYYY-MM-DD`) |
 | GET | `/api/reservations/{id}` | Fetch one reservation |
 | POST | `/api/reservations` | Make a reservation |

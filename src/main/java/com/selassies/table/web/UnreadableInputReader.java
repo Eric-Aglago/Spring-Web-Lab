@@ -12,7 +12,7 @@ import java.util.stream.Collectors;
 @Component
 public class UnreadableInputReader {
 
-    private static final String WRONG_FORMAT = "has the wrong format";
+    static final String WRONG_FORMAT = "has the wrong format";
 
     public Map<String, String> problemsIn(MethodArgumentTypeMismatchException failure) {
         return Map.of(failure.getName(), WRONG_FORMAT);
